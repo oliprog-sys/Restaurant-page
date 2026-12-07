@@ -1,38 +1,18 @@
+import food1 from './Image/food1.jpg';
 
-const contacts = function(){
-    const contactsMain = document.createElement('div');
-    contactsMain.id = 'contactsMain';
+const makeAbout = () => {
+  const page = document.createElement('section');
+  page.className = 'page about-page';
+  page.innerHTML = `
+    <section class="about-hero"><div><p class="eyebrow">OUR STORY</p><h1>A neighborhood<br><span>kind of place.</span></h1><p class="about-lead">Good food brings people together. At Nola Burger House, that simple idea is at the heart of everything we serve.</p></div><img src="${food1}" alt="A freshly prepared meal at Nola Burger House"/></section>
+    <section class="about-story"><p class="eyebrow">THE NOLA WAY</p><h2>Made with care.<br>Shared with joy.</h2><p>We’re here for the everyday moments and the little celebrations: a lunch break, a family meal, or a catch-up with friends. Our kitchen brings familiar favorites together with warm, welcoming service, so you can settle in and enjoy.</p></section>
+    <section class="about-details">
+      <article class="detail-card hours-card"><p class="eyebrow">DROP BY</p><h2>Come on in</h2><p class="detail-intro">We’re ready to welcome you all week.</p><div class="hours-row"><span>Monday – Sunday</span><strong>8:00 AM – 9:00 PM</strong></div></article>
+      <article class="detail-card contact-card"><p class="eyebrow">SAY HELLO</p><h2>We’d love to hear from you</h2><a href="tel:+251910064791">+251 9 10 064 791</a><a href="mailto:oliyaddiriba75@gmail.com">oliyaddiriba75@gmail.com</a><p class="address">Addis Ababa, Ethiopia</p></article>
+    </section>
+    <section class="about-note"><span aria-hidden="true">✳</span><p>Good food, good company, and a seat saved just for you.</p></section>
+  `;
+  return page;
+};
 
-    const daysCont = document.createElement('div');
-    daysCont.id = 'days-container';
-    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-    const weOpen = document.createElement('p');
-    weOpen.textContent = "We are open";
-
-    daysCont.appendChild(weOpen);
-    for(let i = 0; i < days.length; i++){
-        const d = document.createElement('li');
-        d.className = 'day';
-        d.textContent = days[i] + ": 8:00AM - 9:00PM";
-        daysCont.appendChild(d);
-    }
-
-    const email = document.createElement('h3');
-    email.textContent = "Email: oliyaddiriba75@gmail.com";
-
-    const phone = document.createElement('h3');
-    phone.textContent = "Phone: (+251) 9 10 064 791";
-
-    const location = document.createElement('h3');
-    location.textContent = "Addis Ababa, Ethiopia";
-
-    const cop = document.createElement('div');
-    cop.id = "copR";
-    cop.innerHTML = "&copy; 2025 Your Company. All rights reserved. Oliyad Diriba";  
-
-    contactsMain.append(daysCont, phone, email, location, cop);
-    return contactsMain;
-}
-
-export const contact = contacts();
+export const contact = makeAbout();

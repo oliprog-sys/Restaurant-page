@@ -5,16 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <title>Restaurant Page</title>
+    <link rel="icon" type="Image/png" href="/src/Image/favicon2.png">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#fbf8f1">
+    <meta name="description" content="Fresh, generous favorites and a warm welcome at Nola Burger House in Addis Ababa.">
+    <title>Nola Burger House — Good food, good mood</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <button id="home">Home</button><button id="menu">Menu</button><button id="about">About</button>
+    <header class="site-header">
+        <a class="brand" href="#home" data-nav="home" aria-label="Nola Burger House home"><span class="brand-mark">N</span><span class="brand-name">NOLA <small>BURGER HOUSE</small></span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <button type="button" data-nav="home">Home</button><button type="button" data-nav="menu">Menu</button><button type="button" data-nav="about">About us</button>
         </nav>
+        <button class="header-cta" type="button" data-nav="about">Visit us <span aria-hidden="true">↗</span></button>
     </header>
     <div id="content"></div>
+    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="#home" data-nav="home"><span class="brand-mark">N</span><span class="brand-name">NOLA <small>BURGER HOUSE</small></span></a><p>Good food, good mood.<br>Made fresh in Addis Ababa.</p><div class="footer-links"><button data-nav="home">Home</button><button data-nav="menu">Menu</button><button data-nav="about">About &amp; contact</button></div><div class="footer-contact"><span>FIND US</span><p>Addis Ababa, Ethiopia</p><a href="tel:+251910064791">+251 9 10 064 791</a></div></div>
+      <div class="footer-bottom"><span>© 2026 Nola Burger House</span><span>Made for sharing in Addis Ababa</span></div>
+    </footer>
 </body>
 </html>

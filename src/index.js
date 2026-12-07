@@ -1,36 +1,28 @@
-import "./styles.css";
+import './styles.css';
 import { home } from './homePage.js';
 import { menu } from './menu.js';
 import { contact } from './about.js';
 
-const mainContainer = document.getElementById('content');
-const homeTab = home;
-const menuTab = menu;
-const aboutTab = contact;
+const main = document.getElementById('content');
+const pages = { home, menu, about: contact };
+const navButtons = [...document.querySelectorAll('[data-nav]')];
 
+function showPage(name) {
+  main.replaceChildren(pages[name]);
+  navButtons.forEach((button) => {
+    const active = button.dataset.nav === name;
+    button.classList.toggle('is-active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-mainContainer.append(home);
-
-document.getElementById("home").addEventListener('click', () => {
-    while(mainContainer.firstChild){
-        mainContainer.removeChild(mainContainer.firstChild);
-    }
-    
-    mainContainer.append(homeTab); 
+document.addEventListener('click', (event) => {
+  const control = event.target.closest('[data-nav], [data-page]');
+  if (!control) return;
+  event.preventDefault();
+  showPage(control.dataset.nav || control.dataset.page);
 });
 
-document.getElementById("menu").addEventListener('click', () => {
-    while (mainContainer.firstChild) {
-        mainContainer.removeChild(mainContainer.firstChild);
-    }
-    
-    mainContainer.append(menuTab);
-});
-
-document.getElementById("about").addEventListener('click', () => {
-    while (mainContainer.firstChild) {
-        mainContainer.removeChild(mainContainer.firstChild);
-    }
-    
-    mainContainer.append(aboutTab);
-}); 
+showPage('home');

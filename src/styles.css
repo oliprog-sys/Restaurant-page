@@ -104,7 +104,9 @@ img { display: block; max-width: 100%; }
 .contact-card { background: var(--green); color: white; }
 .contact-card .eyebrow { color: #eab28a; }
 .contact-card h2 { margin-bottom: 13px; }
-.contact-card a { display: block; width: fit-content; margin-top: 8px; color: white; font-size: 14px; text-decoration-color: #93a38e; text-underline-offset: 3px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.contact-card .contact-action { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 17px; border: 1px solid rgba(255,255,255,.65); border-radius: 6px; color: white; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.contact-card .contact-action:hover, .contact-card .contact-action:focus-visible { background: white; color: var(--green); }
 .address { margin: 14px 0 0; color: #d3d8cf; font-size: 13px; }
 .about-note { display: flex; justify-content: center; align-items: center; gap: 13px; padding: 25px 18px 56px; color: var(--orange-dark); }
 .about-note span { font-size: 24px; }
